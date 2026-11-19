@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Help Desk System</title>
+</head>
+<body>
+
+    <h1>Help Desk Management System</h1>
+
+    <h2>Create New Ticket</h2>
+
+    <form action="/create" method="POST">
+        <label>Ticket Title:</label><br>
+        <input type="text" name="title" required><br><br>
+
+        <label>Description:</label><br>
+        <textarea name="description" required></textarea><br><br>
+
+        <button type="submit">Submit Ticket</button>
+    </form>
+
+    <h2>All Tickets</h2>
+
+    {% for ticket in tickets %}
+        <hr>
+        <h3>Ticket ID: {{ ticket.id }}</h3>
+        <p><b>Title:</b> {{ ticket.title }}</p>
+        <p><b>Description:</b> {{ ticket.description }}</p>
+        <p><b>Status:</b> {{ ticket.status }}</p>
+
+        <form action="/update/{{ ticket.id }}" method="POST">
+            <select name="status">
+                <option value="Open">Open</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+
+            <button type="submit">Update Status</button>
+        </form>
+
+    {% else %}
+        <p>No tickets available.</p>
+    {% endfor %}
+
+</body>
+</html>
+
+
