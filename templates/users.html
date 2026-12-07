@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Users</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #243b55;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #243b55;
+            color: white;
+        }
+
+        a {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Manage Users</h1>
+
+    <a href="/">Back to Dashboard</a>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+        </tr>
+
+        {% for user in users %}
+        <tr>
+            <td>{{ user['id'] }}</td>
+            <td>{{ user['username'] }}</td>
+            <td>{{ user['email'] }}</td>
+
+<td>
+    <form action="/admin/update-role/{{ user['id'] }}" method="POST">
+
+        <select name="role">
+            <option value="User" {% if user['role'] == 'User' %}selected{% endif %}>User</option>
+            <option value="Agent" {% if user['role'] == 'Agent' %}selected{% endif %}>Agent</option>
+            <option value="Admin" {% if user['role'] == 'Admin' %}selected{% endif %}>Admin</option>
+        </select>
+
+        <button type="submit">Update Role</button>
+
+    </form>
+</td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</body>
+</html>
+
