@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helpdesk-site-b
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: helpdesk-site-b
+  template:
+    metadata:
+      labels:
+        app: helpdesk-site-b
+    spec:
+      containers:
+        - name: helpdesk
+          image: helpdesk-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 5000
