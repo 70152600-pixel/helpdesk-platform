@@ -18,3 +18,28 @@ spec:
           imagePullPolicy: Never
           ports:
             - containerPort: 5000
+
+          env:
+            - name: DATABASE_PATH
+              value: /data/database.db
+
+          volumeMounts:
+            - name: database-storage
+              mountPath: /data
+
+          readinessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+
+          livenessProbe:
+            tcpSocket:
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
+      volumes:
+        - name: database-storage
+          persistentVolumeClaim:
+            claimName: helpdesk-database-pvc
