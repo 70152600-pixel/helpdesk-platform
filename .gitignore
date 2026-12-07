@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 
 database.db
+
+database_backup.db
+minikube-linux-amd64
